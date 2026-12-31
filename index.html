@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-
-<title>Kulzzy Radio | Celebration News Generator</title>
-
-<style>
+<meta name="theme-color" content="#071426"><title>Kulzzy Radio | Celebration News Generator</title><style>
 * {
     box-sizing: border-box;
     margin: 0;
@@ -197,6 +192,8 @@ button {
     color: #e7c477;
     padding: 15px;
     font-size: 13px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
 }
 
 .footer {
@@ -228,135 +225,117 @@ button {
         grid-template-columns: 1fr;
     }
 }
-</style>
-</head>
+</style></head><body><div class="container"><header class="header">
 
-<body>
+    <div class="logo">KULZZY RADIO</div>
 
-<div class="container">
+    <div class="subtitle">NETWORK</div>
 
-    <header class="header">
+    <div class="badge">
+        OFFICIAL CELEBRATION NEWS GENERATOR
+    </div>
 
-        <div class="logo">KULZZY RADIO</div>
+</header>
 
-        <div class="subtitle">NETWORK</div>
+<h1 class="title">
+    CELEBRATION NEWS GENERATOR
+</h1>
 
-        <div class="badge">
-            OFFICIAL CELEBRATION NEWS GENERATOR
-        </div>
+<p class="description">
+    Generate original, exciting and professional
+    celebration news announcements for people
+    celebrating around the world.
+</p>
 
-    </header>
+<section class="card">
 
+    <label>1. NAME OF THE CELEBRANT</label>
 
-    <h1 class="title">
-        CELEBRATION NEWS GENERATOR
-    </h1>
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter the celebrant's name"
+        maxlength="100"
+    >
 
-    <p class="description">
-        Generate original, exciting and professional
-        celebration news announcements for people
-        celebrating around the world.
-    </p>
+    <label>2. WHAT IS THE CELEBRANT CELEBRATING?</label>
 
+    <textarea
+        id="occasion"
+        placeholder="Example: Birthday, Wedding Anniversary, Graduation, Promotion..."
+        maxlength="200"
+    ></textarea>
 
-    <section class="card">
+    <label>3. WHO IS CELEBRATING THE CELEBRANT?</label>
 
-        <label>1. NAME OF THE CELEBRANT</label>
+    <textarea
+        id="celebrating"
+        placeholder="Example: Family, Friends, Husband, Wife, Children, Colleagues, Fans..."
+        maxlength="200"
+    ></textarea>
 
-        <input
-            type="text"
-            id="name"
-            placeholder="Enter the celebrant's name"
-            maxlength="100"
-        >
+    <button
+        class="generate"
+        id="generateBtn"
+        onclick="generateNews()"
+    >
+        🎙️ GENERATE CELEBRATION NEWS
+    </button>
 
+    <div class="status" id="status">
+        Preparing your celebration news...
+    </div>
 
-        <label>2. WHAT IS THE CELEBRANT CELEBRATING?</label>
+</section>
 
-        <textarea
-            id="occasion"
-            placeholder="Example: Birthday, Wedding Anniversary, Graduation, Promotion..."
-            maxlength="200"
-        ></textarea>
+<section class="card result-card" id="resultCard">
 
+    <h2 class="result-heading">
+        🎙️ YOUR CELEBRATION NEWS ANNOUNCEMENT
+    </h2>
 
-        <label>3. WHO IS CELEBRATING THE CELEBRANT?</label>
+    <div class="result" id="result"></div>
 
-        <textarea
-            id="celebrating"
-            placeholder="Example: Family, Friends, Husband, Wife, Children, Colleagues, Fans..."
-            maxlength="200"
-        ></textarea>
+    <div class="actions">
 
-
-        <button
-            class="generate"
-            id="generateBtn"
-            onclick="generateNews()"
-        >
-            🎙️ GENERATE CELEBRATION NEWS
+        <button class="copy" onclick="copyScript()">
+            📋 COPY ANNOUNCEMENT
         </button>
 
-        <div class="status" id="status">
-            Preparing your celebration news...
-        </div>
-
-    </section>
-
-
-    <section class="card result-card" id="resultCard">
-
-        <h2 class="result-heading">
-            🎙️ YOUR CELEBRATION NEWS ANNOUNCEMENT
-        </h2>
-
-        <div class="result" id="result"></div>
-
-        <div class="actions">
-
-            <button class="copy" onclick="copyScript()">
-                📋 COPY ANNOUNCEMENT
-            </button>
-
-            <button class="another" onclick="generateNews()">
-                🔄 GENERATE ANOTHER VERSION
-            </button>
-
-        </div>
-
-        <button class="clear" onclick="clearForm()">
-            CLEAR FORM
+        <button class="another" onclick="generateNews()">
+            🔄 GENERATE ANOTHER VERSION
         </button>
 
-    </section>
+    </div>
 
+    <button class="clear" onclick="clearForm()">
+        CLEAR FORM
+    </button>
 
-    <footer class="footer">
+</section>
 
-        <strong>KULZZY RADIO NETWORK</strong>
+<footer class="footer">
 
-        <br>
+    <strong>KULZZY RADIO NETWORK</strong>
 
-        YOUR NO. 1 CELEBRATION RADIO STATION IN THE WORLD.
+    <br>
 
-        <br>
+    YOUR NO. 1 CELEBRATION RADIO STATION IN THE WORLD.
 
-        CELEBRATING LIVES EVERYDAY.
+    <br>
 
-        <br><br>
+    CELEBRATING LIVES EVERYDAY.
 
-        Every celebration deserves to be heard.
+    <br><br>
 
-    </footer>
+    Every celebration deserves to be heard.
 
-</div>
+</footer>
 
-
-<script>
+</div><script>
 
 const API_URL =
 "https://kulzzy-celebration-news-ai.donshangti2.workers.dev/generate";
-
 
 let lastScript = "";
 let generating = false;
@@ -384,14 +363,12 @@ async function generateNews() {
     const resultCard =
         document.getElementById("resultCard");
 
-
     if (!name || !occasion || !celebrating) {
 
         alert("Please complete all three fields before generating your announcement.");
 
         return;
     }
-
 
     generating = true;
 
@@ -401,12 +378,12 @@ async function generateNews() {
 
     status.style.display = "block";
 
+    status.style.color = "#e7c477";
+
     status.textContent =
         "🎙️ Our AI newsroom is preparing a fresh celebration announcement...";
 
-
     resultCard.style.display = "none";
-
 
     try {
 
@@ -432,37 +409,32 @@ async function generateNews() {
 
         });
 
-
         const data = await response.json();
-
 
         if (!response.ok || !data.success) {
 
             throw new Error(
-                data.error || "Announcement generation failed."
+                data.details ||
+                data.error ||
+                "Announcement generation failed. HTTP " + response.status
             );
 
         }
 
+        if (!data.script || !data.script.trim()) {
 
-        if (!data.script) {
-
-            throw new Error("No announcement was returned.");
+            throw new Error("The AI returned an empty announcement.");
 
         }
 
-
-        lastScript = data.script;
-
+        lastScript = data.script.trim();
 
         document.getElementById("result").textContent =
             lastScript;
 
-
         resultCard.style.display = "block";
 
         status.style.display = "none";
-
 
         resultCard.scrollIntoView({
 
@@ -472,13 +444,17 @@ async function generateNews() {
 
         });
 
-
     } catch (error) {
 
-        status.textContent =
-            "Unable to generate announcement: " + error.message;
+        console.error("Kulzzy AI Error:", error);
+
+        status.style.display = "block";
 
         status.style.color = "#ff8585";
+
+        status.textContent =
+            "Unable to generate announcement: " +
+            (error.message || "Unknown error. Please try again.");
 
     } finally {
 
@@ -551,7 +527,5 @@ function clearForm() {
 
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
